@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Persons with Disability Affairs Office</title>
+    <link rel="stylesheet" href="main.css" />
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <section id="loginScreen" class="login-screen" aria-labelledby="loginTitle">
+        <div class="login-brand">
+            <div class="mark" aria-hidden="true">PDAO</div>
+            <p class="eyebrow">City Government</p>
+            <h1 id="loginTitle">Persons with Disability Affairs Office</h1>
+            <p class="brand-copy">Written deployment records for clients placed by the office. Sign in to register, review, filter, and update those records.</p>
+        </div>
+        <div class="login-panel">
+            <form id="loginForm" class="login-form" novalidate>
+                <h2>Sign in</h2>
+                <p class="lede">Use the office account to open the records desk.</p>
+                <label>
+                    Username
+                    <input id="username" name="username" type="text" autocomplete="username" required />
+                </label>
+                <label>
+                    Password
+                    <input id="password" name="password" type="password" autocomplete="current-password" required />
+                </label>
+                <p id="loginError" class="form-error" role="alert" hidden></p>
+                <button type="submit" class="btn btn-primary">Enter records</button>
+                <p class="hint">Default account: <strong>admin</strong> / <strong>pdao2026</strong>. This sign-in lives in the browser only. It is not secure enough for real office use.</p>
+            </form>
+        </div>
+    </section>
+
+    <div id="appScreen" class="app" hidden>
+        <aside class="sidebar">
+            <div class="side-brand">
+                <div class="mark mark-sm" aria-hidden="true">PDAO</div>
+                <div>
+                    <p class="side-kicker">PDAO</p>
+                    <p class="side-title">Persons with Disability Affairs Office</p>
+                </div>
+            </div>
+            <nav class="side-nav" aria-label="Desk">
+                <button type="button" class="nav-btn is-active" id="navRecords">Records</button>
+                <button type="button" class="nav-btn" id="navRegister">Register client</button>
+            </nav>
+            <div class="side-foot">
+                <p class="signed-in">Signed in as <strong id="signedInName">Admin</strong></p>
+                <button type="button" class="btn btn-ghost" id="logoutBtn">Sign out</button>
+            </div>
+        </aside>
+
+        <main id="main" class="main">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">Deployment desk</p>
+                    <h2>Client records</h2>
+                </div>
+                <button type="button" class="btn btn-primary" id="openRegister">Register client</button>
+            </header>
+
+            <section class="stats" aria-label="Record totals">
+                <article class="stat">
+                    <p>All records</p>
+                    <strong id="statTotal">0</strong>
+                </article>
+                <article class="stat">
+                    <p>Active</p>
+                    <strong id="statActive">0</strong>
+                </article>
+                <article class="stat">
+                    <p>Ended</p>
+                    <strong id="statEnded">0</strong>
+                </article>
+                <article class="stat">
+                    <p>Showing</p>
+                    <strong id="statShowing">0</strong>
+                </article>
+            </section>
+
+            <section class="filters" aria-label="Filters">
+                <label class="grow">
+                    Search
+                    <input id="filterSearch" type="search" placeholder="Name, site, department, PWD ID" />
+                </label>
+                <label>
+                    Department
+                    <select id="filterDepartment">
+                        <option value="">All departments</option>
+                    </select>
+                </label>
+                <label>
+                    Status
+                    <select id="filterStatus">
+                        <option value="">All statuses</option>
+                        <option value="Active">Active</option>
+                        <option value="Scheduled">Scheduled</option>
+                        <option value="Ended">Ended</option>
+                    </select>
+                </label>
+                <label>
+                    Deployed from
+                    <input id="filterFrom" type="date" />
+                </label>
+                <label>
+                    Deployed to
+                    <input id="filterTo" type="date" />
+                </label>
+                <button type="button" class="btn btn-line" id="clearFilters">Clear</button>
+            </section>
+
+            <section class="table-wrap" aria-label="Client list">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Where deployed</th>
+                            <th>Department</th>
+                            <th>Start</th>
+                            <th>End</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recordBody"></tbody>
+                </table>
+                <p id="emptyState" class="empty" hidden>No records match these filters.</p>
+            </section>
+        </main>
+    </div>
+
+    <dialog id="formDialog" class="dialog">
+        <form id="recordForm" method="dialog" novalidate>
+            <header class="dialog-head">
+                <div>
+                    <p class="eyebrow" id="formEyebrow">New record</p>
+                    <h3 id="formTitle">Register client</h3>
+                </div>
+                <button type="button" class="icon-btn" id="closeForm" aria-label="Close">×</button>
+            </header>
+            <div class="form-grid">
+                <label class="span-2">
+                    Full name
+                    <input name="name" id="fieldName" required />
+                </label>
+                <label>
+                    Sex
+                    <select name="sex" id="fieldSex">
+                        <option value="">Select</option>
+                        <option>Female</option>
+                        <option>Male</option>
+                        <option>Prefer not to say</option>
+                    </select>
+                </label>
+                <label>
+                    Date of birth
+                    <input name="birthDate" id="fieldBirth" type="date" />
+                </label>
+                <label>
+                    Contact number
+                    <input name="contact" id="fieldContact" inputmode="tel" />
+                </label>
+                <label>
+                    PWD ID number
+                    <input name="pwdId" id="fieldPwdId" />
+                </label>
+                <label class="span-2">
+                    Address
+                    <input name="address" id="fieldAddress" />
+                </label>
+                <label>
+                    Disability type
+                    <input name="disability" id="fieldDisability" list="disabilityList" />
+                </label>
+                <label>
+                    Position / assignment
+                    <input name="position" id="fieldPosition" />
+                </label>
+                <label>
+                    Where deployed
+                    <input name="site" id="fieldSite" list="siteList" required />
+                </label>
+                <label>
+                    Department
+                    <input name="department" id="fieldDepartment" list="departmentList" required />
+                </label>
+                <label>
+                    Date of deployment
+                    <input name="startDate" id="fieldStart" type="date" required />
+                </label>
+                <label>
+                    End of deployment
+                    <input name="endDate" id="fieldEnd" type="date" />
+                </label>
+                <label class="span-2">
+                    Notes
+                    <textarea name="notes" id="fieldNotes" rows="3"></textarea>
+                </label>
+            </div>
+            <datalist id="disabilityList">
+                <option value="Visual"></option>
+                <option value="Hearing"></option>
+                <option value="Physical"></option>
+                <option value="Psychosocial"></option>
+                <option value="Intellectual"></option>
+                <option value="Learning"></option>
+                <option value="Speech"></option>
+                <option value="Multiple"></option>
+            </datalist>
+            <datalist id="siteList">
+                <option value="PDAO Office"></option>
+                <option value="City Hall"></option>
+                <option value="Public Market"></option>
+                <option value="Barangay Hall"></option>
+                <option value="Community Hospital"></option>
+                <option value="Public School"></option>
+                <option value="Partner Establishment"></option>
+            </datalist>
+            <datalist id="departmentList">
+                <option value="Administrative Services"></option>
+                <option value="Social Welfare"></option>
+                <option value="Health Services"></option>
+                <option value="Education Support"></option>
+                <option value="Livelihood"></option>
+                <option value="Records and Documentation"></option>
+                <option value="Frontline Services"></option>
+            </datalist>
+            <p id="formError" class="form-error" role="alert" hidden></p>
+            <footer class="dialog-actions">
+                <button type="button" class="btn btn-line" id="cancelForm">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="saveRecord">Save record</button>
+            </footer>
+        </form>
+    </dialog>
+
+    <dialog id="detailDialog" class="dialog">
+        <header class="dialog-head">
+            <div>
+                <p class="eyebrow" id="detailRef">Record</p>
+                <h3 id="detailName">Client</h3>
+            </div>
+            <button type="button" class="icon-btn" id="closeDetail" aria-label="Close">×</button>
+        </header>
+        <dl id="detailList" class="detail-list"></dl>
+        <p id="detailNotes" class="detail-notes" hidden></p>
+        <footer class="dialog-actions">
+            <button type="button" class="btn btn-danger" id="deleteRecord">Remove record</button>
+            <button type="button" class="btn btn-primary" id="editRecord">Edit record</button>
+        </footer>
+    </dialog>
+
+    <dialog id="confirmDialog" class="dialog dialog-narrow">
+        <h3>Remove this record?</h3>
+        <p id="confirmText" class="lede">This written record will be taken off the desk.</p>
+        <footer class="dialog-actions">
+            <button type="button" class="btn btn-line" id="cancelDelete">Keep record</button>
+            <button type="button" class="btn btn-danger" id="confirmDelete">Remove</button>
+        </footer>
+    </dialog>
+
+    <p id="toast" class="toast" role="status" hidden></p>
+    <script src="main.js"></script>
+</body>
+</html>
